@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: eloquent-ride-cf8f15c959-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-2-backstractelb-e88453-coll-c542543a7ffc42f4b6bb674f3dc9ad1b/ # e.g. /infallible-naveen-... eloquent-ride-cf8f15c959/
+  scaleTargetRef:
+    name: eloquent-ride-cf8f15c959-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: eloquent-ride-cf8f15c959-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

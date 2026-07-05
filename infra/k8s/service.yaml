@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: eloquent-ride-cf8f15c959-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: eloquent-ride-cf8f15c959
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
